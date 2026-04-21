@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Root Finding Methods | Numerical Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Numerical Analysis</h1>
+            <p>Interactive Educational Tool</p>
+            <div class="chapter-nav">
+                <button class="chap-btn active" data-chap="chapter-1">Chapter 1: Root Finding</button>
+                <button class="chap-btn" data-chap="chapter-2">Chapter 2: Linear Algebra</button>
+                <button class="chap-btn" data-chap="chapter-3">Chapter 3: Optimization</button>
+            </div>
+        </header>
+
+        <div id="chapter-1" class="chapter-content active">        <nav class="tabs">
+            <button class="tab-btn active" data-target="bisection">Bisection</button>
+            <button class="tab-btn" data-target="false-position">False Position</button>
+            <button class="tab-btn" data-target="fixed-point">Fixed Point</button>
+            <button class="tab-btn" data-target="newton">Newton</button>
+            <button class="tab-btn" data-target="secant">Secant</button>
+        </nav>
+
+        <main class="content">
+            <!-- Bisection Method Panel -->
+            <section id="bisection" class="method-panel active">
+                <div class="panel-header">
+                    <h2>Bisection Method</h2>
+                    <p>A bracketing method that repeatedly bisects an interval and then selects a subinterval in which a root must lie for further processing.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="bisection-form" class="input-form">
+                        <div class="form-group">
+                            <label for="bi-fx">Function f(x):</label>
+                            <input type="text" id="bi-fx" value="x^3 - x - 1" required placeholder="e.g. x^3 - x - 1">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bi-xl">Lower Bound (xl):</label>
+                                <input type="number" id="bi-xl" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bi-xu">Upper Bound (xu):</label>
+                                <input type="number" id="bi-xu" step="any" value="2" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bi-tol">Tolerance (%):</label>
+                                <input type="number" id="bi-tol" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bi-maxiter">Max Iterations:</label>
+                                <input type="number" id="bi-maxiter" value="5j" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="solve-btn">Solve</button>
+                    </form>
+                    <div class="results-area" id="bisection-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-container">
+                            <table id="bisection-table">
+                                <thead>
+                                    <tr>
+                                        <th>Iter</th>
+                                        <th>xl</th>
+                                        <th>xu</th>
+                                        <th>xr</th>
+                                        <th>f(xl)</th>
+                                        <th>f(xu)</th>
+                                        <th>f(xr)</th>
+                                        <th>Error (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="final-result" id="bisection-final"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- False Position Method Panel -->
+            <section id="false-position" class="method-panel">
+                <div class="panel-header">
+                    <h2>False Position Method</h2>
+                    <p>Also known as Regula Falsi. A bracketing method that uses the x-intercept of a line connecting the function values at the bounds.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="false-position-form" class="input-form">
+                        <div class="form-group">
+                            <label for="fp-fx">Function f(x):</label>
+                            <input type="text" id="fp-fx" value="x^3 - x - 1" required placeholder="e.g. x^3 - x - 1">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fp-xl">Lower Bound (xl):</label>
+                                <input type="number" id="fp-xl" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fp-xu">Upper Bound (xu):</label>
+                                <input type="number" id="fp-xu" step="any" value="2" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fp-tol">Tolerance (%):</label>
+                                <input type="number" id="fp-tol" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fp-maxiter">Max Iterations:</label>
+                                <input type="number" id="fp-maxiter" value="50" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="solve-btn">Solve</button>
+                    </form>
+                    <div class="results-area" id="false-position-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-container">
+                            <table id="false-position-table">
+                                <thead>
+                                    <tr>
+                                        <th>Iter</th>
+                                        <th>xl</th>
+                                        <th>xu</th>
+                                        <th>xr</th>
+                                        <th>f(xl)</th>
+                                        <th>f(xu)</th>
+                                        <th>f(xr)</th>
+                                        <th>Error (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="final-result" id="false-position-final"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simple Fixed Point Method Panel -->
+            <section id="fixed-point" class="method-panel">
+                <div class="panel-header">
+                    <h2>Simple Fixed Point Method</h2>
+                    <p>An open method that requires the original function f(x)=0 to be rewritten as x=g(x).</p>
+                </div>
+                <div class="panel-body">
+                    <form id="fixed-point-form" class="input-form">
+                        <div class="form-group">
+                            <label for="fpt-gx">Function g(x):</label>
+                            <input type="text" id="fpt-gx" value="1/x^2 + 1" required placeholder="e.g. 1/x^2 + 1">
+                            <small>Rearrange f(x)=0 to x=g(x)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="fpt-x0">Initial Guess (x0):</label>
+                            <input type="number" id="fpt-x0" step="any" value="1.5" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fpt-tol">Tolerance (%):</label>
+                                <input type="number" id="fpt-tol" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fpt-maxiter">Max Iterations:</label>
+                                <input type="number" id="fpt-maxiter" value="50" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="solve-btn">Solve</button>
+                    </form>
+                    <div class="results-area" id="fixed-point-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-container">
+                            <table id="fixed-point-table">
+                                <thead>
+                                    <tr>
+                                        <th>Iter</th>
+                                        <th>x_old</th>
+                                        <th>x_new = g(x_old)</th>
+                                        <th>Error (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="final-result" id="fixed-point-final"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newton Method Panel -->
+            <section id="newton" class="method-panel">
+                <div class="panel-header">
+                    <h2>Newton-Raphson Method</h2>
+                    <p>An open method that uses the function's derivative to find roots faster.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="newton-form" class="input-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nt-fx">Function f(x):</label>
+                                <input type="text" id="nt-fx" value="x^3 - x - 1" required placeholder="e.g. x^3 - x - 1">
+                            </div>
+                            <div class="form-group">
+                                <label for="nt-dfx">Derivative f'(x):</label>
+                                <input type="text" id="nt-dfx" value="3*x^2 - 1" required placeholder="e.g. 3*x^2 - 1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nt-x0">Initial Guess (x0):</label>
+                            <input type="number" id="nt-x0" step="any" value="1.5" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nt-tol">Tolerance (%):</label>
+                                <input type="number" id="nt-tol" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nt-maxiter">Max Iterations:</label>
+                                <input type="number" id="nt-maxiter" value="50" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="solve-btn">Solve</button>
+                    </form>
+                    <div class="results-area" id="newton-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-container">
+                            <table id="newton-table">
+                                <thead>
+                                    <tr>
+                                        <th>Iter</th>
+                                        <th>x_old</th>
+                                        <th>f(x_old)</th>
+                                        <th>f'(x_old)</th>
+                                        <th>x_new</th>
+                                        <th>Error (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="final-result" id="newton-final"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Secant Method Panel -->
+            <section id="secant" class="method-panel">
+                <div class="panel-header">
+                    <h2>Secant Method</h2>
+                    <p>An open method that approximates the derivative using two initial guesses.</p>
+                </div>
+                <div class="panel-body">
+                    <form id="secant-form" class="input-form">
+                        <div class="form-group">
+                            <label for="sc-fx">Function f(x):</label>
+                            <input type="text" id="sc-fx" value="x^3 - x - 1" required placeholder="e.g. x^3 - x - 1">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sc-xm1">Initial Guess (x_i-1):</label>
+                                <input type="number" id="sc-xm1" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sc-x0">Initial Guess (x_i):</label>
+                                <input type="number" id="sc-x0" step="any" value="2" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sc-tol">Tolerance (%):</label>
+                                <input type="number" id="sc-tol" step="any" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sc-maxiter">Max Iterations:</label>
+                                <input type="number" id="sc-maxiter" value="50" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="solve-btn">Solve</button>
+                    </form>
+                    <div class="results-area" id="secant-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-container">
+                            <table id="secant-table">
+                                <thead>
+                                    <tr>
+                                        <th>Iter</th>
+                                        <th>x_i-1</th>
+                                        <th>x_i</th>
+                                        <th>f(x_i-1)</th>
+                                        <th>f(x_i)</th>
+                                        <th>x_i+1</th>
+                                        <th>Error (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="final-result" id="secant-final"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        </div> <!-- End Chapter 1 -->
+
+        <div id="chapter-2" class="chapter-content" style="display: none;">
+            <nav class="tabs chapter2-tabs">
+                <button class="tab-btn active" data-target="gauss-elim">Gauss Elimination</button>
+                <button class="tab-btn" data-target="gauss-jordan">Gauss-Jordan</button>
+                <button class="tab-btn" data-target="lu-decomp">LU Decomposition</button>
+                <button class="tab-btn" data-target="cramer">Cramer's Rule</button>
+                <button class="tab-btn" data-target="partial-pivot">Partial Pivoting</button>
+            </nav>
+
+            <main class="content">
+                <!-- Gauss Elimination -->
+                <section id="gauss-elim" class="method-panel active">
+                    <div class="panel-header">
+                        <h2>Gauss Elimination</h2>
+                        <p>Transforms the augmented matrix into an upper triangular form using forward elimination, followed by back substitution.</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="matrix-setup">
+                            <label for="ge-size">Matrix Size (n x n): </label>
+                            <input type="number" id="ge-size" class="matrix-size-input" value="3" min="2" max="6">
+                            <button class="solve-btn gen-btn" data-method="ge">Generate Matrix</button>
+                        </div>
+                        <form id="ge-form" class="input-form matrix-form" style="display: none;">
+                            <div class="matrix-container" id="ge-matrix-container"></div>
+                            <div class="form-actions">
+                                <button type="button" class="solve-btn fill-example-btn" data-method="ge">Fill Example</button>
+                                <button type="submit" class="solve-btn">Solve</button>
+                            </div>
+                        </form>
+                        <div class="results-area" id="ge-results" style="display: none;">
+                            <h3>Step-by-Step Solution</h3>
+                            <div id="ge-steps" class="steps-container"></div>
+                            <div class="final-result" id="ge-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gauss-Jordan Elimination -->
+                <section id="gauss-jordan" class="method-panel">
+                    <div class="panel-header">
+                        <h2>Gauss-Jordan Elimination</h2>
+                        <p>Transforms the matrix into Reduced Row Echelon Form (RREF). The final solution appears directly in the augmented column.</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="matrix-setup">
+                            <label for="gj-size">Matrix Size (n x n): </label>
+                            <input type="number" id="gj-size" class="matrix-size-input" value="3" min="2" max="6">
+                            <button class="solve-btn gen-btn" data-method="gj">Generate Matrix</button>
+                        </div>
+                        <form id="gj-form" class="input-form matrix-form" style="display: none;">
+                            <div class="matrix-container" id="gj-matrix-container"></div>
+                            <div class="form-actions">
+                                <button type="button" class="solve-btn fill-example-btn" data-method="gj">Fill Example</button>
+                                <button type="submit" class="solve-btn">Solve</button>
+                            </div>
+                        </form>
+                        <div class="results-area" id="gj-results" style="display: none;">
+                            <h3>Step-by-Step Solution</h3>
+                            <div id="gj-steps" class="steps-container"></div>
+                            <div class="final-result" id="gj-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LU Decomposition -->
+                <section id="lu-decomp" class="method-panel">
+                    <div class="panel-header">
+                        <h2>LU Decomposition</h2>
+                        <p>Decomposes matrix A into Lower (L) and Upper (U) triangular matrices. Solves AX=B via LY=B and UX=Y.</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="matrix-setup">
+                            <label for="lu-size">Matrix Size (n x n): </label>
+                            <input type="number" id="lu-size" class="matrix-size-input" value="3" min="2" max="6">
+                            <button class="solve-btn gen-btn" data-method="lu">Generate Matrix</button>
+                        </div>
+                        <form id="lu-form" class="input-form matrix-form" style="display: none;">
+                            <div class="matrix-container" id="lu-matrix-container"></div>
+                            <div class="form-actions">
+                                <button type="button" class="solve-btn fill-example-btn" data-method="lu">Fill Example</button>
+                                <button type="submit" class="solve-btn">Solve</button>
+                            </div>
+                        </form>
+                        <div class="results-area" id="lu-results" style="display: none;">
+                            <h3>Step-by-Step Solution</h3>
+                            <div id="lu-steps" class="steps-container"></div>
+                            <div class="final-result" id="lu-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cramer's Rule -->
+                <section id="cramer" class="method-panel">
+                    <div class="panel-header">
+                        <h2>Cramer's Rule</h2>
+                        <p>Solves linear systems using matrix determinants. x_i = det(A_i) / det(A).</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="matrix-setup">
+                            <label for="cr-size">Matrix Size (n x n): </label>
+                            <input type="number" id="cr-size" class="matrix-size-input" value="3" min="2" max="6">
+                            <button class="solve-btn gen-btn" data-method="cr">Generate Matrix</button>
+                        </div>
+                        <form id="cr-form" class="input-form matrix-form" style="display: none;">
+                            <div class="matrix-container" id="cr-matrix-container"></div>
+                            <div class="form-actions">
+                                <button type="button" class="solve-btn fill-example-btn" data-method="cr">Fill Example</button>
+                                <button type="submit" class="solve-btn">Solve</button>
+                            </div>
+                        </form>
+                        <div class="results-area" id="cr-results" style="display: none;">
+                            <h3>Step-by-Step Solution</h3>
+                            <div id="cr-steps" class="steps-container"></div>
+                            <div class="final-result" id="cr-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Partial Pivoting -->
+                <section id="partial-pivot" class="method-panel">
+                    <div class="panel-header">
+                        <h2>Gauss Elimination with Partial Pivoting</h2>
+                        <p>Improves numerical stability by swapping rows so the pivot element has the largest absolute value in its column.</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="matrix-setup">
+                            <label for="pp-size">Matrix Size (n x n): </label>
+                            <input type="number" id="pp-size" class="matrix-size-input" value="3" min="2" max="6">
+                            <button class="solve-btn gen-btn" data-method="pp">Generate Matrix</button>
+                        </div>
+                        <form id="pp-form" class="input-form matrix-form" style="display: none;">
+                            <div class="matrix-container" id="pp-matrix-container"></div>
+                            <div class="form-actions">
+                                <button type="button" class="solve-btn fill-example-btn" data-method="pp">Fill Example</button>
+                                <button type="submit" class="solve-btn">Solve</button>
+                            </div>
+                        </form>
+                        <div class="results-area" id="pp-results" style="display: none;">
+                            <h3>Step-by-Step Solution</h3>
+                            <div id="pp-steps" class="steps-container"></div>
+                            <div class="final-result" id="pp-final"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- CHAPTER 3: UNCONSTRAINED OPTIMIZATION          -->
+        <!-- ============================================== -->
+        <div id="chapter-3" class="chapter-content" style="display: none;">
+            <nav class="tabs">
+                <button class="tab-btn active" data-target="golden-section">Golden Section Search</button>
+                <button class="tab-btn" data-target="gradient-methods">Gradient Methods</button>
+                <button class="tab-btn" data-target="hessians">Gradients & Hessians</button>
+            </nav>
+
+            <main class="content">
+                <!-- Golden Section Search -->
+                <section id="golden-section" class="method-panel active">
+                    <div class="panel-header">
+                        <h2>Golden Section Search</h2>
+                        <p>A technique for finding the extremum (minimum or maximum) of a unimodal function by successively narrowing the range of values.</p>
+                    </div>
+                    <div class="panel-body">
+                        <form id="golden-form" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 2;">
+                                    <label for="gs-fx">Function f(x):</label>
+                                    <input type="text" id="gs-fx" value="2*sin(x) - x^2/10" required placeholder="e.g. 2*sin(x) - x^2/10">
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="gs-type">Optimization Type:</label>
+                                    <select id="gs-type" class="matrix-size-input" style="width: 100%;">
+                                        <option value="max">Maximize</option>
+                                        <option value="min">Minimize</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gs-xl">Lower Bound (xl):</label>
+                                    <input type="number" id="gs-xl" step="any" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gs-xu">Upper Bound (xu):</label>
+                                    <input type="number" id="gs-xu" step="any" value="4" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gs-maxiter">Max Iterations:</label>
+                                    <input type="number" id="gs-maxiter" value="15" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="solve-btn">Solve</button>
+                        </form>
+                        <div class="results-area" id="gs-results" style="display: none;">
+                            <h3>Results</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>i</th>
+                                            <th>xl</th>
+                                            <th>f(xl)</th>
+                                            <th>x2</th>
+                                            <th>f(x2)</th>
+                                            <th>x1</th>
+                                            <th>f(x1)</th>
+                                            <th>xu</th>
+                                            <th>f(xu)</th>
+                                            <th>d</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gs-table-body"></tbody>
+                                </table>
+                            </div>
+                            <div class="final-result" id="gs-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gradient Methods -->
+                <section id="gradient-methods" class="method-panel">
+                    <div class="panel-header">
+                        <h2>Gradient Descent Method</h2>
+                        <p>An iterative optimization algorithm to find a local minimum of a differentiable multivariable function.</p>
+                    </div>
+                    <div class="panel-body">
+                        <form id="gradient-form" class="input-form">
+                            <div class="form-group">
+                                <label for="gd-fxy">Function f(x, y):</label>
+                                <input type="text" id="gd-fxy" value="x^2 + y^2" required placeholder="e.g. x^2 + y^2">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gd-x0">Initial x0:</label>
+                                    <input type="number" id="gd-x0" step="any" value="2" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gd-y0">Initial y0:</label>
+                                    <input type="number" id="gd-y0" step="any" value="2" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gd-alpha">Learning Rate (α):</label>
+                                    <input type="number" id="gd-alpha" step="any" value="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gd-maxiter">Max Iterations:</label>
+                                    <input type="number" id="gd-maxiter" value="50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gd-tol">Tolerance (ε):</label>
+                                    <input type="number" id="gd-tol" step="any" value="0.001" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="solve-btn">Solve</button>
+                        </form>
+                        <div class="results-area" id="gd-results" style="display: none;">
+                            <h3>Initial Gradient Evaluation</h3>
+                            <div id="gd-initial-eval" class="hessian-display" style="text-align: left; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;"></div>
+                            
+                            <h3>Optimization Steps</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Iter</th>
+                                            <th>x</th>
+                                            <th>y</th>
+                                            <th>grad_x</th>
+                                            <th>grad_y</th>
+                                            <th>f(x, y)</th>
+                                            <th>Error</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gd-table-body"></tbody>
+                                </table>
+                            </div>
+                            <div class="final-result" id="gd-final"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gradients & Hessians -->
+                <section id="hessians" class="method-panel">
+                    <div class="panel-header">
+                        <h2>Gradients & Hessians Analysis</h2>
+                        <p>Computes the gradient vector and Hessian matrix to determine the nature of a critical point.</p>
+                    </div>
+                    <div class="panel-body">
+                        <form id="hessian-form" class="input-form">
+                            <div class="form-group">
+                                <label for="hs-fxy">Function f(x, y):</label>
+                                <input type="text" id="hs-fxy" value="x^2 - y^2" required placeholder="e.g. x^2 - y^2">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hs-x0">Point x0:</label>
+                                    <input type="number" id="hs-x0" step="any" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hs-y0">Point y0:</label>
+                                    <input type="number" id="hs-y0" step="any" value="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="solve-btn">Analyze Point</button>
+                        </form>
+                        <div class="results-area" id="hs-results" style="display: none;">
+                            <h3>Analysis Results</h3>
+                            <div id="hs-display" class="hessian-display"></div>
+                            <div class="final-result" id="hs-final"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="linear_algebra.js"></script>
+    <script src="optimization.js"></script>
+</body>
+</html>
